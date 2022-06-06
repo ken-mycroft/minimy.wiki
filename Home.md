@@ -18,12 +18,11 @@ NLU (short for natural language understanding) is a somewhat ambiguous term but 
 
 Specifically, given a sentence if we 'parse' that sentence we will get back a data structure which looks like this 
 
-# :<pre>
-SentenceInfo:
+```SentenceInfo:
     Type
     Structure
-    Insight
-# :</pre>
+    Insight```
+
 
 
 
