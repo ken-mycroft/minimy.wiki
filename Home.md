@@ -16,10 +16,49 @@ MiniMy components communicate with each other using a 'targeted' WebSocket based
 # What is NLU
 NLU (short for natural language understanding) is a somewhat ambiguous term but for the purposes of this code repository it simply means the ability to take the spoken/written word and consistently convert it into an _easy to use_ abstract representation. 
 
-Specifically, given a sentence if we parse() that sentence we will get back a data Sentence Information object.
+Specifically, given a sentence, if we parse() that sentence we will get back a data Sentence Information object.
 
-SentenceInfo<br/>
- &nbsp; &nbsp; wtf<br/>
- &nbsp; &nbsp; wtf<br/>
- &nbsp; &nbsp; wtf<br/>
+**SentenceInfo**<br/>
+ &nbsp; &nbsp; &nbsp; Type<br/>
+ &nbsp; &nbsp; &nbsp; Structure<br/>
+ &nbsp; &nbsp; &nbsp; Insight<br/>
+
+Where **'type'** is one of 
+
+* command
+* question
+* informational
+
+A 'Structure' object has the following attributes.
+**Structure**<br/>
+ &nbsp; &nbsp; &nbsp; Original Sentence<br/>
+ &nbsp; &nbsp; &nbsp; Normalized Sentence<br/>
+ &nbsp; &nbsp; &nbsp; Tree<br/>
+ &nbsp; &nbsp; &nbsp; Nodes<br/>
+ &nbsp; &nbsp; &nbsp; Shallow Tokens<br/>
+
+
+An 'Insight' object has the following attributes.
+**Insight**<br/>
+ &nbsp; &nbsp; &nbsp; Verb<br/>
+ &nbsp; &nbsp; &nbsp; Subject<br/>
+ &nbsp; &nbsp; &nbsp; Aux Verb<br/>
+ &nbsp; &nbsp; &nbsp; Squal<br/>
+ &nbsp; &nbsp; &nbsp; Question<br/>
+ &nbsp; &nbsp; &nbsp; Question Type<br/>
+ &nbsp; &nbsp; &nbsp; Value<br/>
+ &nbsp; &nbsp; &nbsp; NP<br/>
+ &nbsp; &nbsp; &nbsp; VP<br/>
+ &nbsp; &nbsp; &nbsp; Dependent<br/>
+ &nbsp; &nbsp; &nbsp; Proper Nouns<br/>
+ &nbsp; &nbsp; &nbsp; Tense<br/>
+ &nbsp; &nbsp; &nbsp; Plural<br/>
+ &nbsp; &nbsp; &nbsp; Location<br/>
+ &nbsp; &nbsp; &nbsp; Concept<br/>
+ &nbsp; &nbsp; &nbsp; Context<br/>
+
+
+
+
+
 
