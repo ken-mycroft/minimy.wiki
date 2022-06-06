@@ -17,7 +17,7 @@ MiniMy components communicate with each other using a 'targeted' WebSocket based
 NLU (short for natural language understanding) is a somewhat ambiguous term but for the purposes of **this** code repository it simply means the ability to take the spoken/written word and consistently convert it into an _easy to use_ abstract representation. 
 
 Specifically, given a sentence, if we parse() that sentence we will get back a data Sentence Information object.
-<br/>
+<br/><br/>
 **SentenceInfo**<br/>
  &nbsp; &nbsp; &nbsp; Type<br/>
  &nbsp; &nbsp; &nbsp; Structure<br/>
@@ -30,6 +30,7 @@ Where **'type'** is one of
 * informational
 
 A 'Structure' object has the following attributes.
+<br/><br/>
 **Structure**<br/>
  &nbsp; &nbsp; &nbsp; Original Sentence<br/>
  &nbsp; &nbsp; &nbsp; Normalized Sentence<br/>
@@ -39,6 +40,7 @@ A 'Structure' object has the following attributes.
 
 
 An 'Insight' object has the following attributes.
+<br/><br/>
 **Insight**<br/>
  &nbsp; &nbsp; &nbsp; Verb<br/>
  &nbsp; &nbsp; &nbsp; Subject<br/>
