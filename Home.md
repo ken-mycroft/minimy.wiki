@@ -13,6 +13,60 @@ MiniMy is a Linux command line program which runs a few Python processes in the 
  
 MiniMy components communicate with each other using a 'targeted' WebSocket based message bus. Messages are sent using the send_message() method and received asynchronously by the message bus client.  
 
+
+# Example Skill
+Here is the example1 skill provided with the default version of MiniMy. It is located in the skills/user_skills directory.
+It is run by saying the wake word followed by 'run example one'. It simply asks the user where they are located and then it
+says the location back and asks the user to verify it is correct.
+
+```
+from skills.sva_base import SimpleVoiceAssistant
+from threading import Event
+
+class Example1Skill(SimpleVoiceAssistant):
+    def __init__(self, bus=None, timeout=5):
+        super().__init__(skill_id='example1_skill', skill_category='user')
+        self.callback = None
+        self.state = 'idle'
+
+        # register intents
+        self.register_intent('C', 'run example', 'one', self.start)
+        self.register_intent('C', 'test example', 'one', self.start)
+        self.register_intent('C', 'execute example', 'one', self.start)
+
+    def handle_timeout(self):
+        self.state = 'idle'
+        self.play_media(self.skill_base_dir + '/assets/fail.mp3')
+
+    def handle_user_confirmation_input(self, user_confirmation):
+        self.state = 'idle'
+        media_file = '/assets/fail.mp3'
+        if user_confirmation == 'yes':
+            media_file = '/assets/success.mp3'
+        self.play_media(self.skill_base_dir + media_file)
+
+    def handle_user_location_input(self, user_input):
+        self.state = 'get_confirmation'
+        self.get_user_confirmation(self.handle_user_confirmation_input,
+                                   "You said %s, is that correct?" % (user_input,),
+                                   self.handle_timeout)
+
+    def start(self, message):
+        self.state = 'get_location'
+        self.get_user_input( self.handle_user_location_input,
+                             "Please tell me where you are located",
+                             self.handle_timeout )
+
+    def stop(self):
+        self.log.info("Do nothing stop method hit")
+
+if __name__ == '__main__':
+    ex1 = Example1Skill()
+    Event().wait()  # Wait forever```
+
+Note that 'intents' are subject verb combinations further delineated by sentence type (C for command or Q for question).
+
+
 # What is NLU
 NLU (short for natural language understanding) is a somewhat ambiguous term but for the purposes of **this** code repository it simply means the ability to take the spoken/written word and consistently convert it into an _easy to use_ abstract representation. 
 
@@ -72,50 +126,6 @@ MiniMy was developed in response to the Mycroft AI open source project and share
 * Subject/Verb Based Intents
 * Unlimited Skill Interrupts
 
-# Example Skill
-Here is the example1 skill provided with the default version of MiniMy. It is located in the skills/user_skills directory.
+When used in remote only mode MiniMy is extremely light weight basically just requiring http post/get support for the cloud based STT and/or TTS services.
 
-```
-from skills.sva_base import SimpleVoiceAssistant
-from threading import Event
-
-class Example1Skill(SimpleVoiceAssistant):
-    def __init__(self, bus=None, timeout=5):
-        super().__init__(skill_id='example1_skill', skill_category='user')
-        self.callback = None
-        self.state = 'idle'
-
-        # register intents
-        self.register_intent('C', 'run example', 'one', self.start)
-        self.register_intent('C', 'test example', 'one', self.start)
-        self.register_intent('C', 'execute example', 'one', self.start)
-
-    def handle_timeout(self):
-        self.state = 'idle'
-        self.play_media(self.skill_base_dir + '/assets/fail.mp3')
-
-    def handle_user_confirmation_input(self, user_confirmation):
-        self.state = 'idle'
-        media_file = '/assets/fail.mp3'
-        if user_confirmation == 'yes':
-            media_file = '/assets/success.mp3'
-        self.play_media(self.skill_base_dir + media_file)
-
-    def handle_user_location_input(self, user_input):
-        self.state = 'get_confirmation'
-        self.get_user_confirmation(self.handle_user_confirmation_input,
-                                   "You said %s, is that correct?" % (user_input,),
-                                   self.handle_timeout)
-
-    def start(self, message):
-        self.state = 'get_location'
-        self.get_user_input( self.handle_user_location_input,
-                             "Please tell me where you are located",
-                             self.handle_timeout )
-
-    def stop(self):
-        self.log.info("Do nothing stop method hit")
-
-if __name__ == '__main__':
-    ex1 = Example1Skill()
-    Event().wait()  # Wait forever```
+Conversely, MiniMy can be configured to run in local only mode which requires limited or no network connectivity depending on the application's needs.
