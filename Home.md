@@ -59,8 +59,17 @@ An 'Insight' object has the following attributes.
  &nbsp; &nbsp; &nbsp; Concept<br/>
  &nbsp; &nbsp; &nbsp; Context<br/>
 
+Typically, an application uses the verb and subject to partition work but this is left up to the user. See the **'example1'** skill for an introduction to building simple voice applications.
 
+# History
+MiniMy was developed in response to the Mycroft AI open source project and shares many concepts but is a smaller version with many additional features.
 
-
+* Multiple Configurable Wake Words
+* System Level Supervisor
+* Targeted Messaging
+* Out of Band Verbs and Phrases
+* Local and Remote STT and TTS with Fallback
+* Subject/Verb Based Intents
+* Unlimited Skill Interrupts
 
 
