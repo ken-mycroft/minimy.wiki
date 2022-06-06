@@ -75,7 +75,7 @@ MiniMy was developed in response to the Mycroft AI open source project and share
 # Example Skill
 Here is the example1 skill provided with the default version of MiniMy. It is located in the skills/user_skills directory.
 
-`from skills.sva_base import SimpleVoiceAssistant
+```from skills.sva_base import SimpleVoiceAssistant
 from threading import Event
 
 class Example1Skill(SimpleVoiceAssistant):
@@ -117,4 +117,4 @@ class Example1Skill(SimpleVoiceAssistant):
 
 if __name__ == '__main__':
     ex1 = Example1Skill()
-    Event().wait()  # Wait forever`
+    Event().wait()  # Wait forever```
