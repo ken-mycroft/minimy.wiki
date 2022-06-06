@@ -14,4 +14,17 @@ MiniMy is a Linux command line program which runs a few Python processes in the 
 MiniMy components communicate with each other using a 'targeted' WebSocket based message bus. Messages are sent using the send_message() method and received asynchronously by the message bus client.  
 
 # What is NLU
- 
+NLU (short for natural language understanding) is a somewhat ambiguous term but for the purposes of this code repository it simply means the ability to take the spoken/written word and consistently convert it into an _easy to use_ abstract representation. 
+
+Specifically, given a sentence if we 'parse' that sentence we will get back a data structure which looks like this 
+
+`SentenceInfo:`
+    `Type`
+    `Structure`
+    `Insight`
+
+
+
+
+
+
