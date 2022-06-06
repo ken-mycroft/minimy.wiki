@@ -16,15 +16,10 @@ MiniMy components communicate with each other using a 'targeted' WebSocket based
 # What is NLU
 NLU (short for natural language understanding) is a somewhat ambiguous term but for the purposes of this code repository it simply means the ability to take the spoken/written word and consistently convert it into an _easy to use_ abstract representation. 
 
-Specifically, given a sentence if we 'parse' that sentence we will get back a data structure which looks like this 
+Specifically, given a sentence if we parse() that sentence we will get back a data Sentence Information object.
 
-```SentenceInfo:
-    Type
-    Structure
-    Insight```
-
-
-
-
-
+SentenceInfo<br/>
+ &nbsp; &nbsp; wtf<br/>
+ &nbsp; &nbsp; wtf<br/>
+ &nbsp; &nbsp; wtf<br/>
 
