@@ -62,7 +62,9 @@ class Example1Skill(SimpleVoiceAssistant):
 
 if __name__ == '__main__':
     ex1 = Example1Skill()
-    Event().wait()  # Wait forever```
+    Event().wait()  # Wait forever
+```
+
 
 Note that 'intents' are subject verb combinations further delineated by sentence type (C for command or Q for question).
 
